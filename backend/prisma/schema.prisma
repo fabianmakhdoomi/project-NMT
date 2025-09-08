@@ -1,0 +1,90 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model Node {
+  id          Int        @id @default(autoincrement())
+  name        String
+  ip          String     @unique
+  description String?
+  status      NodeStatus @default(OFFLINE)
+  lastSeen    DateTime?  @map("last_seen")
+  snmpEnabled Boolean    @default(false) @map("snmp_enabled")
+  community   String?
+  version     String?
+  cpuTempOid  String?    @map("cpu_temp_oid")
+  cpuUtilOid  String?    @map("cpu_util_oid")
+  ramUtilOid  String?    @map("ram_util_oid")
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+
+  // Relations
+  logs        Log[]
+  snmpMetrics SnmpMetric[]
+
+  @@map("nodes")
+}
+
+enum NodeStatus {
+  ONLINE
+  OFFLINE
+}
+
+model Log {
+  id        Int        @id @default(autoincrement())
+  nodeId    Int        @map("node_id")
+  node      Node       @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  timestamp DateTime   @default(now())
+  status    NodeStatus
+  latencyMs Float?     @map("latency_ms")
+  message   String?    @db.Text
+
+  @@map("logs")
+}
+
+model Settings {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  value     String   @db.Text
+  updatedAt DateTime @updatedAt @map("updated_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("settings")
+}
+
+model SnmpMetric {
+  id        Int      @id @default(autoincrement())
+  nodeId    Int      @map("node_id")
+  node      Node     @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  timestamp DateTime @default(now())
+  cpuTemp   Float?   @map("cpu_temp")
+  cpuUtil   Float?   @map("cpu_util")
+  ramUtil   Float?   @map("ram_util")
+
+  @@map("snmp_metrics")
+}
