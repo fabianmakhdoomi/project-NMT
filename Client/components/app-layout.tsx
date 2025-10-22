@@ -18,9 +18,9 @@ export function AppLayout({ children }: AppLayoutProps) {
   if (!user) return null
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background flex ">
       <Sidebar role={user.role} isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-      <div className="md:pl-64">
+      <div className="flex-1 max-h-screen overflow-y-scroll">
         <TopNav user={user} onLogout={logout} onMenuToggle={() => setSidebarOpen(!sidebarOpen)} />
         <main className="p-6">{children}</main>
       </div>

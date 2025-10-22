@@ -49,7 +49,9 @@ async function main() {
       { key: 'dashboard_refresh_interval', value: '30' },
       { key: 'show_latency_chart', value: 'true' },
       { key: 'show_snmp_metrics', value: 'true' },
-      { key: 'enable_background_jobs', value: 'true' }
+      { key: 'enable_background_jobs', value: 'true' },
+      { key: 'email_notifications', value: 'false' },
+      { key: 'notification_email', value: '' }
     ];
 
     for (const setting of settings) {

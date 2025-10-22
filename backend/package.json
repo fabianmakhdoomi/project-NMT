@@ -41,6 +41,7 @@
     "net-snmp": "^3.11.2",
     "node-cron": "^3.0.3",
     "ping": "^0.4.4",
+    "resend": "^6.1.2",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.0",
     "winston": "^3.11.0",

@@ -2,6 +2,7 @@ import logger from '../utils/logger';
 import { pingJob } from './pingJob';
 import { snmpJob } from './snmpJob';
 import { dataCleanupJob } from './dataCleanupJob';
+import { emailNotificationJob } from './emailNotificationJob';
 
 export interface JobStatus {
   name: string;
@@ -17,6 +18,7 @@ export class JobManager {
     this.jobs.set('ping', pingJob);
     this.jobs.set('snmp', snmpJob);
     this.jobs.set('cleanup', dataCleanupJob);
+    this.jobs.set('email-notifications', emailNotificationJob);
   }
 
   async startAllJobs() {
@@ -26,6 +28,7 @@ export class JobManager {
       await pingJob.start();
       await snmpJob.start();
       await dataCleanupJob.start();
+      await emailNotificationJob.start();
 
       logger.info('[JOB MANAGER] All background jobs started successfully');
     } catch (error) {
@@ -41,6 +44,7 @@ export class JobManager {
       await pingJob.stop();
       await snmpJob.stop();
       await dataCleanupJob.stop();
+      await emailNotificationJob.stop();
 
       logger.info('[JOB MANAGER] All background jobs stopped successfully');
     } catch (error) {

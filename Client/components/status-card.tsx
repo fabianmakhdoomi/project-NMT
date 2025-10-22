@@ -20,8 +20,8 @@ export function StatusCard({ title, value, subValue, sparklineData, className }:
       <CardContent>
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-2xl font-bold">{value}</div>
-            {subValue && <p className="text-xs text-muted-foreground">{subValue}</p>}
+            <div className={`${title === "Nodes Online" ? "text-2xl font-bold text-green-400" : `${title === "Nodes Offline" ? "text-2xl font-bold text-red-500": "text-2xl font-bold text-muted-foreground"}`}`}>{value}</div>
+            {subValue && <p className={`${title === "Nodes Online" ? "text-xs text-green-400" : `${title === "Nodes Offline" ? "text-xs text-red-500": "text-xs text-muted-foreground"}`}`}>{subValue}</p>}
           </div>
           {sparklineData && (
             <div className="w-20 h-12">

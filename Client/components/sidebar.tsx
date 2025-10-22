@@ -6,6 +6,7 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { Database, FileText, Home, Settings, Shield, Users, X } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import Image from "next/image"
 
 interface SidebarProps {
   role: "admin" | "user"
@@ -57,20 +58,18 @@ export function Sidebar({ role, isOpen = true, onClose }: SidebarProps) {
   return (
     <>
       {/* Mobile overlay */}
-      {isOpen && <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm md:hidden" onClick={onClose} />}
+      {isOpen && <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm md:hidden " onClick={onClose} />}
 
       {/* Sidebar */}
       <div
         className={cn(
-          "fixed left-0 top-0 z-50 h-full w-64 border-r bg-background transition-transform duration-200 ease-in-out md:relative md:translate-x-0",
+          "fixed left-0 top-0 z-50 h-full w-64 min-h-screen border-r bg-background transition-transform duration-200 ease-in-out md:relative md:translate-x-0",
           isOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
         <div className="flex h-14 items-center justify-between border-b px-4 md:justify-center">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <div className="w-4 h-4 bg-primary-foreground rounded-sm" />
-            </div>
+           <Image src={"/logo.webp"} height={50} width={50} alt="logo" />
             <span className="font-semibold">Network Monitor</span>
           </div>
           <Button variant="ghost" size="icon" className="md:hidden" onClick={onClose} aria-label="Close sidebar">

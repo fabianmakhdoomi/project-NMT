@@ -12,6 +12,7 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { LogOut, Menu, Settings, User } from "lucide-react"
+import Image from "next/image"
 
 interface TopNavProps {
   user: {
@@ -37,12 +38,6 @@ export function TopNav({ user, onLogout, onMenuToggle }: TopNavProps) {
           <Button variant="ghost" size="icon" className="md:hidden" onClick={onMenuToggle} aria-label="Toggle menu">
             <Menu className="h-4 w-4" />
           </Button>
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <div className="w-4 h-4 bg-primary-foreground rounded-sm" />
-            </div>
-            <span className="font-semibold text-lg">Network Monitor</span>
-          </div>
         </div>
 
         <div className="ml-auto flex items-center gap-4">

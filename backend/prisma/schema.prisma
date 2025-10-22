@@ -88,3 +88,25 @@ model SnmpMetric {
 
   @@map("snmp_metrics")
 }
+
+enum JobStatus {
+  RUNNING
+  STOPPED
+  FAILED
+}
+
+model Job {
+  id           Int       @id @default(autoincrement())
+  name         String    @unique
+  description  String?   @db.Text
+  schedule     String?
+  status       JobStatus @default(STOPPED)
+  lastRun      DateTime? @map("last_run")
+  lastSuccess  DateTime? @map("last_success")
+  lastError    DateTime? @map("last_error")
+  errorMessage String?   @db.Text @map("error_message")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  @@map("jobs")
+}

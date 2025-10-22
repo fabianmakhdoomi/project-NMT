@@ -99,4 +99,9 @@ logger.auth = (message: string, meta?: any) => {
   logger.info(`[AUTH] ${message}`, meta);
 };
 
+// Additional method for job logs
+logger.job = (message: string, meta?: any) => {
+  logger.info(`[JOB] ${message}`, meta);
+};
+
 export default logger;

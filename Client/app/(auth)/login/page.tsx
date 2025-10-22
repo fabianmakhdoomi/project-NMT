@@ -63,11 +63,19 @@ export default function LoginPage() {
         router.push("/user/dashboard")
       }
     } catch (error) {
-      toast({
-        title: "Login failed",
-        description: "Invalid credentials. Please try again.",
-        variant: "destructive",
-      })
+      // Show specific error message for invalid credentials
+      const errorMessage = (error as Error).message
+      if (errorMessage === 'Invalid login credentials') {
+        toast({
+          title: "Login failed",
+          description: "Invalid login credentials",
+        })
+      } else {
+        toast({
+          title: "Login failed",
+          description: errorMessage || "An error occurred. Please try again.",
+        })
+      }
     } finally {
       setIsLoading(false)
     }
@@ -117,7 +125,7 @@ export default function LoginPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="role">Role (Demo)</Label>
+              <Label htmlFor="role">Role</Label>
               <Select value={role} onValueChange={(value: "admin" | "user") => setRole(value)}>
                 <SelectTrigger>
                   <SelectValue />
@@ -134,9 +142,6 @@ export default function LoginPage() {
             </Button>
 
             <div className="text-center space-y-2">
-              <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
-                Forgot password?
-              </Link>
               <div className="text-sm text-muted-foreground">
                 Don't have an account?{" "}
                 <Link href="/register" className="text-primary hover:underline">
