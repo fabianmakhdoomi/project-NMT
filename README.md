@@ -46,8 +46,8 @@ Each contains:
 
 ## Quick Start (High-Level)
 
-git clone https://github.com/your-username/your-repo.git
-cd your-repo
+git clone [https://github.com/your-username/your-repo.git](https://github.com/fabianmakhdoomi/project-NMT.git)
+cd project-NMT
 
 Then follow setup instructions inside:
 
