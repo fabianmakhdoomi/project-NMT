@@ -1,0 +1,4 @@
+# Railpack configuration for NMS Backend
+[build]
+nixpacks-config = "nixpacks.toml"
+
