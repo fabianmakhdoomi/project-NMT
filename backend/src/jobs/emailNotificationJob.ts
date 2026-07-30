@@ -23,8 +23,8 @@ export class EmailNotificationJob {
       ]);
 
       return {
-        enabled: emailNotifications?.value === 'true',
-        email: notificationEmail?.value || null
+        enabled: emailNotifications?.value === 'true' || Boolean(process.env.RESEND_TO_EMAIL),
+        email: process.env.RESEND_TO_EMAIL || notificationEmail?.value || null
       };
     } catch (error) {
       logger.error('Error loading email notification config:', error);
@@ -96,7 +96,7 @@ export class EmailNotificationJob {
 
       logger.info(`[JOB] Attempting to send email to ${config.email}`);
         const result = await this.resend.emails.send({
-        from: 'NMS <onboarding@resend.dev>',
+        from: process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev',
         to: config.email,
         subject: `🚨 NMS Alert: ${devices.length} Device(s) Offline`,
         html: htmlContent,

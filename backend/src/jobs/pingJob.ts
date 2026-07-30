@@ -129,7 +129,7 @@ export class PingJob {
       });
 
       const latencyMs = result.alive && result.time !== 'unknown' 
-        ? parseFloat(result.time as string) 
+        ? Number(result.time)
         : null;
 
       const status = result.alive ? NodeStatus.ONLINE : NodeStatus.OFFLINE;
@@ -214,7 +214,7 @@ export class PingJob {
           host: node.ip,
           alive: result.alive,
           time: result.alive && result.time !== 'unknown' 
-            ? parseFloat(result.time as string) 
+            ? Number(result.time)
             : null
         };
 

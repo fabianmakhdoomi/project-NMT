@@ -70,6 +70,12 @@ const transports = [
   }),
 ];
 
+type AppLogger = winston.Logger & {
+  monitor: (message: string, ...meta: unknown[]) => winston.Logger;
+  job: (message: string, ...meta: unknown[]) => winston.Logger;
+  auth: (message: string, ...meta: unknown[]) => winston.Logger;
+};
+
 // Create the logger
 const logger = winston.createLogger({
   level: level(),
@@ -77,31 +83,26 @@ const logger = winston.createLogger({
   transports,
   // Exit on handled exceptions
   exitOnError: false,
-});
+}) as AppLogger;
 
 // Additional method for HTTP request logging
-logger.http = (message: string, meta?: any) => {
-  logger.log('http', message, meta);
-};
+logger.http = ((message: unknown, ...meta: unknown[]): winston.Logger => {
+  return logger.log('http', String(message), meta[0]);
+}) as winston.LeveledLogMethod;
 
 // Additional method for monitoring logs
-logger.monitor = (message: string, meta?: any) => {
-  logger.info(`[MONITOR] ${message}`, meta);
+logger.monitor = (message: string, ...meta: unknown[]): winston.Logger => {
+  return logger.info(`[MONITOR] ${message}`, ...meta);
 };
 
 // Additional method for job logs
-logger.job = (message: string, meta?: any) => {
-  logger.info(`[JOB] ${message}`, meta);
+logger.job = (message: string, ...meta: unknown[]): winston.Logger => {
+  return logger.info(`[JOB] ${message}`, ...meta);
 };
 
 // Additional method for authentication logs
-logger.auth = (message: string, meta?: any) => {
-  logger.info(`[AUTH] ${message}`, meta);
-};
-
-// Additional method for job logs
-logger.job = (message: string, meta?: any) => {
-  logger.info(`[JOB] ${message}`, meta);
+logger.auth = (message: string, ...meta: unknown[]): winston.Logger => {
+  return logger.info(`[AUTH] ${message}`, ...meta);
 };
 
 export default logger;

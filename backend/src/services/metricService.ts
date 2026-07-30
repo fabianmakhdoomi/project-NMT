@@ -96,7 +96,7 @@ export class MetricService {
       LIMIT ?
     `;
 
-    const params = [nodeId];
+    const params: Array<number | Date> = [nodeId];
     if (from) params.push(from);
     if (to) params.push(to);
     params.push(Math.min(limit, 1000));
@@ -185,7 +185,7 @@ export class MetricService {
       LIMIT ?
     `;
 
-    const params = [nodeId];
+    const params: Array<number | Date> = [nodeId];
     if (from) params.push(from);
     if (to) params.push(to);
     params.push(Math.min(limit, 1000));

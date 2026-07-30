@@ -1,13 +1,13 @@
 import { Request, Response, NextFunction } from 'express';
 import { ZodError } from 'zod';
 
-interface ApiError extends Error {
+interface ApiErrorShape extends Error {
   statusCode?: number;
   isOperational?: boolean;
 }
 
 export const errorHandler = (
-  error: ApiError | ZodError,
+  error: ApiErrorShape | ZodError,
   req: Request,
   res: Response,
   next: NextFunction

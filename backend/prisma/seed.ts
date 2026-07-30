@@ -34,6 +34,42 @@ async function main() {
       console.log('ℹ️ Admin user already exists');
     }
 
+    // Ensure both default login accounts use their documented credentials.
+    const [adminPasswordHash, userPasswordHash] = await Promise.all([
+      hashPassword('admin123'),
+      hashPassword('user123')
+    ]);
+
+    await prisma.user.upsert({
+      where: { email: 'admin@nms.local' },
+      update: {
+        name: 'System Administrator',
+        passwordHash: adminPasswordHash,
+        role: Role.ADMIN
+      },
+      create: {
+        name: 'System Administrator',
+        email: 'admin@nms.local',
+        passwordHash: adminPasswordHash,
+        role: Role.ADMIN
+      }
+    });
+
+    await prisma.user.upsert({
+      where: { email: 'user@nms.local' },
+      update: {
+        name: 'User',
+        passwordHash: userPasswordHash,
+        role: Role.USER
+      },
+      create: {
+        name: 'User',
+        email: 'user@nms.local',
+        passwordHash: userPasswordHash,
+        role: Role.USER
+      }
+    });
+
     // Create sample settings
     const settings = [
       { key: 'app_name', value: 'Network Management System' },

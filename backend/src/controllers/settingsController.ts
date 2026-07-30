@@ -288,7 +288,10 @@ export class SettingsController {
 
   async updateMultipleSettings(req: Request, res: Response, next: NextFunction) {
     try {
-      const validatedData = updateMultipleSettingsSchema.parse(req.body);
+      const validatedData = updateMultipleSettingsSchema.parse(req.body) as Array<{
+        key: string;
+        value: string;
+      }>;
       const results = await settingsService.updateMultipleSettings(validatedData);
 
       res.status(200).json({
