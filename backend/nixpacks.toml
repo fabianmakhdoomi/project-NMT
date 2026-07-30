@@ -1,0 +1,6 @@
+[build]
+cmd = "npm install && npm run build && npm run prisma:generate"
+
+[start]
+cmd = "npm start"
+
